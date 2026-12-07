@@ -17,19 +17,30 @@ window.addEventListener("DOMContentLoaded", function () {
 });
 
 function validarFormulario(evento) {
+    var nombre;
+    var email;
+    var mensaje;
+    var errores;
+    var regexAlfanumerico;
+    var regexEmail;
+    var destinatario;
+    var asunto;
+    var cuerpo;
+    var urlMailto;
+
     evento.preventDefault();
 
-    var nombre = inputContactoNombre.value.trim();
-    var email = inputContactoEmail.value.trim();
-    var mensaje = inputContactoMensaje.value.trim();
-    var errores = [];
+    nombre = inputContactoNombre.value.trim();
+    email = inputContactoEmail.value.trim();
+    mensaje = inputContactoMensaje.value.trim();
+    errores = [];
+    regexAlfanumerico = /^[a-zA-Z0-9]+$/;
+    regexEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    var regexAlfanumerico = /^[a-zA-Z0-9]+$/;
     if (nombre === "" || regexAlfanumerico.test(nombre) === false) {
         errores.push("El nombre debe ser alfanumérico (sin espacios ni símbolos).");
     }
 
-    var regexEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
     if (email === "" || regexEmail.test(email) === false) {
         errores.push("Debe ingresar un correo electrónico válido (ej: usuario@mail.com).");
     }
@@ -44,14 +55,12 @@ function validarFormulario(evento) {
     } else {
         mensajeErrorContacto.classList.add("oculto");
 
-        var destinatario = "profesor@uai.edu.ar";
-        var asunto = "Reporte de Torre de Defensa - " + nombre;
-        var cuerpo = mensaje;
+        destinatario = "profesor@uai.edu.ar";
+        asunto = "Reporte de Defensa de la Torre - " + nombre;
+        cuerpo = "Comandante: " + nombre + "\nCorreo: " + email + "\n\nReporte:\n" + mensaje;
+        urlMailto = "mailto:" + destinatario + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
 
-        // Abre directamente una pestaña de Gmail web con los datos cargados
-        var urlGmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + destinatario + "&su=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
-        window.open(urlGmail, "_blank");
-
+        window.location.href = urlMailto;
         formulario.reset();
     }
 }

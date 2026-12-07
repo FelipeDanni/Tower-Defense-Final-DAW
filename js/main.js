@@ -19,9 +19,13 @@ window.addEventListener("DOMContentLoaded", function () {
 });
 
 function validarIngreso() {
-    var nombre = inputNombre.value.trim();
+    var nombre;
+    var letras;
 
-    if (nombre.length < 3) {
+    nombre = inputNombre.value.trim();
+    letras = nombre.match(/[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/g);
+
+    if (letras === null || letras.length < 3) {
         mensajeError.textContent = "Error: El nombre debe tener al menos 3 letras.";
         mensajeError.classList.remove("oculto");
     } else {

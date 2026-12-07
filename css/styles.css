@@ -15,7 +15,6 @@ body {
     border: 2px solid #95a5a6;
     border-radius: 8px;
     padding: 25px;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -74,6 +73,11 @@ button:hover {
 
 .btn-secundario {
     background-color: #7f8c8d;
+}
+
+.btn-hud {
+    padding: 6px 12px;
+    font-size: 14px;
 }
 
 #pantalla-partida {
@@ -163,7 +167,6 @@ button:hover {
     border-radius: 4px;
     font-size: 15px;
     width: 100%;
-    box-sizing: border-box;
 }
 
 #btn-enviar {
@@ -179,6 +182,12 @@ button:hover {
     padding: 10px;
     border-radius: 5px;
     margin-top: 15px;
+    font-weight: bold;
+}
+
+#mensaje-error-torre {
+    color: #c0392b;
+    font-size: 14px;
     font-weight: bold;
 }
 
@@ -218,7 +227,6 @@ button:hover {
     border-radius: 8px;
     margin-top: 15px;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .titulo-historial {
@@ -252,32 +260,17 @@ button:hover {
 .btn-torre-basica {
     background-color: #27ae60;
     padding: 10px;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
 }
 
 .btn-torre-pesada {
     background-color: #d35400;
     padding: 10px;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
 }
 
 .btn-nivel-2 {
     background-color: #27ae60;
     padding: 12px 20px;
     font-size: 18px;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
 .oculto {

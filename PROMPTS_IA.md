@@ -10,28 +10,70 @@
 
 ### Prompt 1: Arquitectura y Maquetación Flexbox
 * **Instrucción dada a la IA:**  
-  *"Generá la estructura inicial en HTML5 y una hoja de estilos `game.css` utilizando exclusivamente Flexbox (sin usar Grid ni Float) para renderizar un tablero interactivo de celdas bidimensionales en un juego de defensa de torres, separando terrenos, caminos y slots de construcción."*
-* **Respuesta / Fragmento generado:**  
-  Estructura de contenedores flexibles (`display: flex`, `flex-wrap: wrap`), distribución de carriles para enemigos y celdas del mapa sin romper el diseño responsive.
+  *"Generá la estructura inicial en HTML5 y una hoja de estilos `game.css` utilizando exclusivamente Flexbox (sin usar Grid ni Float) para renderizar un tablero interactivo de 10x6 celdas en un juego de defensa de torres, separando terrenos, caminos y slots de construcción."*
+* **Respuesta / Fragmento generado:**
+
+```css
+#tablero-juego {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 420px;
+}
+
+.celda {
+    width: 10%;
+    height: 16.666%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+```
+
 * **Explicación del uso:**  
-  Se utilizó para garantizar el cumplimiento estricto de las pautas de CSS de la cátedra (maquetación responsive únicamente mediante Flexbox, prohibiendo Grid y Float).
+  Se utilizó para armar la grilla bidimensional de 60 celdas cumpliendo la restricción de usar solo CSS Flexbox junto con `box-sizing: border-box` en `reset.css`, sin recurrir a CSS Grid ni Float.
 
 ---
 
-### Prompt 2: Motor del Juego y Lógica de Colisiones (ES5)
+### Prompt 2: Motor del Juego y Rango de Disparo en ES5
 * **Instrucción dada a la IA:**  
-  *"Diseñá la función principal de actualización (`actualizarJuego`) en JavaScript puro (ES5) con `use strict` mediante un `setInterval` que controle el avance de enemigos por coordenadas de matriz, el cálculo de rango de disparo de torres y la actualización dinámica del DOM (vidas, oro y puntos)."*
-* **Respuesta / Fragmento generado:**  
-  Bucle del juego (`game loop`), iteración de arrays de enemigos y proyectiles, cálculo de distancias euclidianas para el rango de ataque y detección de condiciones de victoria y derrota.
+  *"Diseñá la lógica de actualización del juego en JavaScript puro (ES5) con `use strict` usando un `setInterval` de 800 ms que mueva enemigos sobre una matriz de coordenadas, calcule el rango de disparo de cada torre con Distancia de Manhattan y actualice el DOM dinámicamente."*
+* **Respuesta / Fragmento generado:**
+
+```javascript
+if (enemigo.pasoActual > 0 && enemigo.pasoActual <= caminoActivo.length) {
+    coordE = caminoActivo[enemigo.pasoActual - 1];
+    distancia = Math.abs(torre.fila - coordE[0]) + Math.abs(torre.columna - coordE[1]);
+
+    if (distancia <= torre.rango) {
+        enemigo.vida = enemigo.vida - torre.danio;
+        disparoRealizado = true;
+    }
+}
+```
+
 * **Explicación del uso:**  
-  Asistencia en la lógica matemática de disparo y colisión respetando la restricción de sintaxis ES5 (declaración con `var`, sin funciones flecha ni `let`/`const`).
+  Asistencia para estructurar el bucle discreto (`actualizarJuego`), el cálculo de alcance ortogonal sin `Math.sqrt()` (daño directo por tick) y el manejo seguro del índice al eliminar enemigos con `splice()`, respetando la sintaxis ES5 (`var`, funciones tradicionales y operadores estrictos).
 
 ---
 
-### Prompt 3: Persistencia de Datos y Validación de Formulario
+### Prompt 3: Persistencia en LocalStorage y Validación de Formulario
 * **Instrucción dada a la IA:**  
-  *"Implementá funciones en JavaScript para guardar el récord y el historial de las últimas 5 partidas en `localStorage`, además de validar un formulario de contacto con expresiones regulares (Regex) para nombre alfanumérico y correo válido sin usar alertas bloqueantes."*
-* **Respuesta / Fragmento generado:**  
-  Serialización y parseo de arreglos con `JSON.stringify` y `JSON.parse` para `localStorage`, expresiones regulares `/^[a-zA-Z0-9]+$/` y validación de correo vinculada a la apertura del cliente de email.
+  *"Implementá funciones en JavaScript ES5 para guardar el récord y el historial de las últimas 5 partidas en `localStorage`, además de validar un formulario de contacto con expresiones regulares (Regex) para nombre alfanumérico, correo válido y mensaje de más de 5 caracteres sin usar alertas bloqueantes."*
+* **Respuesta / Fragmento generado:**
+
+```javascript
+regexAlfanumerico = /^[a-zA-Z0-9]+$/;
+regexEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+if (errores.length > 0) {
+    mensajeErrorContacto.textContent = errores.join(" | ");
+    mensajeErrorContacto.classList.remove("oculto");
+} else {
+    urlMailto = "mailto:" + destinatario + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+    window.location.href = urlMailto;
+}
+```
+
 * **Explicación del uso:**  
-  Cumplir con el requisito de persistencia mínima en el almacenamiento local y la validación obligatoria del formulario de contacto mediante Regex.
+  Se aplicó para serializar y recuperar el historial con `JSON.stringify` / `JSON.parse` (protegido con `try/catch`), validar el formulario exclusivamente desde JavaScript mostrando errores en el DOM y abrir el cliente de correo predeterminado mediante `mailto:`.

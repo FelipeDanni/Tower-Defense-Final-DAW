@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tower Defense - Final DAW</title>
+    <title>Defensa de la Torre - Final DAW</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/game.css">
@@ -24,10 +24,11 @@
             </div>
             <p id="mensaje-error" class="oculto"></p>
             <a href="contacto.html" class="enlace-volver margen-superior-30">Enviar un reporte (Contacto)</a>
-            <a href="https://github.com/FelipeDanni/Tower-Defense-Final-DAW" target="_blank" class="enlace-volver margen-superior-15">Ver repositorio en GitHub</a>
+            <a href="https://github.com/FelipeDanni/Tower-Defense-Final-DAW" target="_blank" rel="noopener noreferrer" class="enlace-volver margen-superior-15">Ver repositorio en GitHub</a>
         </div>
         <div id="pantalla-partida" class="oculto">
             <header id="hud-juego">
+                <button id="btn-volver-menu-hud" class="btn-secundario btn-hud">Menú</button>
                 <p>Comandante: <span id="hud-nombre"></span></p>
                 <p>Vidas: <span id="hud-vidas">10</span></p>
                 <p>Oro: <span id="hud-oro">100</span></p>
@@ -38,9 +39,10 @@
                 <div class="modal-contenido">
                     <h2>Construir Torre</h2>
                     <div class="flex-columna margen-vertical-15">
-                        <button id="btn-comprar-basica" class="btn-comprar btn-torre-basica">Básica (Costo: 50 | Daño: 25)</button>
+                        <button id="btn-comprar-basica" class="btn-torre-basica">Básica (Costo: 50 | Daño: 25)</button>
                         <button id="btn-comprar-pesada" class="btn-torre-pesada oculto">Pesada (Costo: 100 | Daño: 60)</button>
                     </div>
+                    <p id="mensaje-error-torre" class="oculto"></p>
                     <div class="modal-botones">
                         <button id="btn-cancelar" class="btn-secundario">Cancelar</button>
                     </div>
